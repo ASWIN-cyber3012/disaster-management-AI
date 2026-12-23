@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raksha Setu — Disaster Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Portal Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v6c0 5.5 3.8 10 9 11 5.2-1 9-5.5 9-11V7l-9-5z"/>
+              <path d="M12 8v8"/>
+              <path d="M8 12h8"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Raksha Setu</h1>
+            <p class="brand-sub">Disaster Management &amp; Citizen Relief Portal</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-secondary btn-sm" id="export-csv-btn" type="button">Export CSV</button>
+          <button class="btn-emergency" id="open-report-btn" type="button">+ Report Incident</button>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="top-nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Navigation Bar (Requested Menu Order) -->
+      <nav class="top-nav" id="top-nav" aria-label="Primary Navigation">
+        <div class="nav-inner">
+          <button class="nav-item active" type="button" data-view="preparedness" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            <span>Safety Guide</span>
+          </button>
+          <button class="nav-item" type="button" data-view="teams">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span>Connect Teams</span>
+          </button>
+          <button class="nav-item" type="button" data-view="social">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Social Help</span>
+          </button>
+          <button class="nav-item" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-view="incidents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Incidents</span>
+            <span class="nav-badge" id="nav-incident-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="shelters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Shelters</span>
+          </button>
+          <button class="nav-item" type="button" data-view="assistant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span>AI Assistant</span>
+            <span class="nav-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Emergency Helpline Strip (Visible on Every Page) -->
+    <div class="helpline-strip" role="region" aria-label="Emergency Helpline Numbers">
+      <div class="helpline-inner">
+        <a href="tel:112" class="helpline-link"><strong>112</strong> National Emergency</a>
+        <span class="helpline-sep" aria-hidden="true">|</span>
+        <a href="tel:1078" class="helpline-link"><strong>1078</strong> NDMA Disaster Helpline</a>
+        <span class="helpline-sep" aria-hidden="true">|</span>
+        <a href="tel:1070" class="helpline-link"><strong>1070</strong> State Control Room</a>
+        <span class="helpline-sep" aria-hidden="true">|</span>
+        <a href="tel:1077" class="helpline-link"><strong>1077</strong> District Control Room</a>
+        <span class="helpline-sep" aria-hidden="true">|</span>
+        <a href="tel:101" class="helpline-link"><strong>101</strong> Fire</a>
+        <span class="helpline-sep" aria-hidden="true">|</span>
+        <a href="tel:108" class="helpline-link"><strong>108</strong> Ambulance</a>
+        <span class="helpline-sep" aria-hidden="true">|</span>
+        <a href="tel:1554" class="helpline-link"><strong>1554</strong> Coast Guard</a>
+      </div>
+    </div>
+
+    <!-- Page Title Bar -->
+    <div class="page-head-bar">
+      <div class="page-head-inner">
+        <h2 id="page-title">Safety Guide &amp; Contacts</h2>
+        <p class="page-subtitle" id="live-clock">Emergency Operations Center</p>
+      </div>
+    </div>
+
+    <!-- Critical Alert Banner -->
+    <div class="alert-banner" id="alert-banner" role="alert">
+      <div class="alert-banner-inner">
+        <div class="alert-banner-content">
+          <span class="alert-tag">CRITICAL</span>
+          <span id="alert-banner-text">Monitoring active alerts across all zones...</span>
+        </div>
+        <button class="alert-action" id="alert-dispatch-btn" type="button">Auto-Dispatch</button>
+      </div>
+    </div>
+
+    <!-- Views Container -->
+    <main class="content">
+      <!-- 1. SAFETY GUIDE VIEW (Default Open View) -->
+      <section class="view active" id="view-preparedness">
+        <div class="safety-banner">
+          <img
+            src="disaster-management.png"
+            alt="Raksha Setu disaster preparedness, rescue teams, and community safety banner"
+            class="safety-banner-img"
+            id="safety-banner-img"
+          />
+          <div class="safety-banner-caption">
+            <h3>Disaster Preparedness &amp; Citizen Safety Guide</h3>
+            <p>Review essential steps before, during, and after emergencies. Keep your family kit ready and call official helplines immediately for assistance.</p>
+          </div>
+        </div>
+
+        <div class="prep-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Disaster Safety Checklists</h3>
+                <p class="card-sub">Interactive readiness tracker saved in your browser</p>
+              </div>
+              <select id="checklist-select" class="select select-compact" aria-label="Select disaster type">
+                <option value="Flood">Flood</option>
+                <option value="Earthquake">Earthquake</option>
+                <option value="Wildfire">Wildfire</option>
+                <option value="Cyclone">Cyclone</option>
+                <option value="Landslide">Landslide</option>
+                <option value="Medical">Medical</option>
+              </select>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="checklist-progress-label">0 of 5 completed</span>
+                <span id="checklist-progress-pct">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="checklist-progress-fill"></div></div>
+            </div>
+            <div id="checklist-items" class="checklist-items"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Emergency Contacts</h3>
+                <p class="card-sub">Official 24x7 toll-free helplines — tap any number to call</p>
+              </div>
+            </div>
+            <div id="contacts-list" class="contacts-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CONNECT TEAMS VIEW -->
+      <section class="view" id="view-teams">
+        <div class="teams-grid" id="teams-grid"></div>
+      </section>
+
+      <!-- 3. SOCIAL HELP VIEW -->
+      <section class="view" id="view-social">
+        <div class="card social-banner-card">
+          <div class="card-header">
+            <div>
+              <h3>Publish &amp; Ask Help in Social Media</h3>
+              <a class="social-title-link" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">
+                https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==
+              </a>
+              <p class="card-sub">Broadcast urgent disaster requests, mobilize volunteers, and share Rescue Net channel updates.</p>
+            </div>
+            <button class="btn-secondary btn-sm" type="button" id="social-copy-ig-btn">Copy Instagram Link</button>
+          </div>
+        </div>
+
+        <div class="social-page-grid">
+          <!-- Quick Post Composer -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Emergency Post Composer</h3>
+                <p class="card-sub">Pick an incident or write a custom help request</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="social-incident-select">Load Details From Incident</label>
+              <select id="social-incident-select" class="select"></select>
+            </div>
+            <div class="form-group" style="margin-top:12px;">
+              <label for="social-post-text">Help Appeal Message</label>
+              <textarea id="social-post-text" class="textarea" rows="7" placeholder="Describe urgent help needed, location, contact, and supplies..."></textarea>
+            </div>
+            <div class="social-composer-actions">
+              <button class="btn-secondary" type="button" id="social-copy-post-btn">Copy Message</button>
+              <button class="btn-primary" type="button" id="social-share-wa-btn">Share via WhatsApp</button>
+              <a class="btn-ig" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Open Instagram
+              </a>
+            </div>
+          </div>
+
+          <!-- Instagram Card -->
+          <div class="card social-channel-card instagram-box">
+            <div class="social-channel-head">
+              <div>
+                <span class="social-platform-badge ig">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  Instagram
+                </span>
+                <h3>@disaster_help</h3>
+              </div>
+              <a class="btn-ig btn-sm" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">Visit Page</a>
+            </div>
+            <a class="social-inline-link" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">
+              instagram.com/disaster_help
+            </a>
+            <div class="qr-frame qr-frame-lg" id="page-ig-qr-container">
+              <img src="assets/instagram-qr.jpg" alt="Instagram QR code for @disaster_help" width="598" height="595" loading="eager" decoding="async" data-ig-qr="true" />
+            </div>
+            <p class="card-sub center-text">Scan with your phone camera to follow &amp; tag <strong>@disaster_help</strong> for emergency reach.</p>
+          </div>
+
+          <!-- WhatsApp Channel Card -->
+          <div class="card social-channel-card whatsapp-box">
+            <div class="social-channel-head">
+              <div>
+                <span class="social-platform-badge wa">WhatsApp Channel</span>
+                <h3>Rescue Net</h3>
+              </div>
+              <a class="btn-wa btn-sm" id="page-wa-channel-link" href="https://wa.me/?text=Follow%20Rescue%20Net%20for%20live%20disaster%20alerts." target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+            </div>
+            <div class="form-group">
+              <label for="wa-channel-url-input">Rescue Net Channel Invite Link</label>
+              <div class="inline-input-row">
+                <input type="url" id="wa-channel-url-input" class="input" placeholder="https://whatsapp.com/channel/..." />
+                <button class="btn-secondary btn-sm" type="button" id="save-wa-url-btn">Save</button>
+              </div>
+            </div>
+            <div class="qr-frame qr-frame-lg qr-wa-slot" id="page-wa-qr-container"></div>
+            <div class="social-actions-row">
+              <button class="btn-secondary btn-sm" type="button" id="page-upload-wa-qr-btn">Upload WhatsApp QR</button>
+              <button class="btn-danger btn-sm" type="button" id="remove-wa-qr-btn" style="display:none;">Remove QR</button>
+            </div>
+            <p class="card-sub center-text">Upload your official <strong>Rescue Net</strong> WhatsApp Channel QR image (PNG/JPG). It saves locally in your browser.</p>
+          </div>
+        </div>
+        <input type="file" id="wa-qr-file-input" accept="image/*" hidden />
+      </section>
+
+      <!-- 4. DASHBOARD VIEW -->
+      <section class="view" id="view-dashboard">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="dashboard-grid">
+          <!-- Tactical Map Card -->
+          <div class="card map-card">
+            <div class="card-header">
+              <div>
+                <h3>Live Tactical Region Map</h3>
+                <p class="card-sub">Click markers to inspect &bull; Zones updated in real time</p>
+              </div>
+              <div class="map-legend">
+                <span><i class="dot dot-critical"></i>Critical</span>
+                <span><i class="dot dot-high"></i>High</span>
+                <span><i class="dot dot-team"></i>Team</span>
+                <span><i class="dot dot-shelter"></i>Shelter</span>
+              </div>
+            </div>
+            <div class="map-wrapper">
+              <svg id="tactical-map" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-label="Tactical Disaster Map"></svg>
+              <div class="map-inspector" id="map-inspector">
+                <strong>Select a map marker</strong>
+                <p>Click any incident pin, rescue unit, or shelter icon to view live details and quick actions.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Priority Queue Card -->
+          <div class="card priority-card">
+            <div class="card-header">
+              <div>
+                <h3>AI Priority Queue</h3>
+                <p class="card-sub">Ranked by AI triage score (0–100)</p>
+              </div>
+              <button class="btn-ghost btn-sm" type="button" data-goto="assistant">Ask AI →</button>
+            </div>
+            <div class="priority-list" id="priority-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Active Incidents Feed</h3>
+              <p class="card-sub">Most urgent unresolved reports</p>
+            </div>
+            <button class="btn-ghost btn-sm" type="button" data-goto="incidents">View All →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID / Incident</th>
+                  <th>Type</th>
+                  <th>Severity</th>
+                  <th>AI Score</th>
+                  <th>Affected</th>
+                  <th>Status</th>
+                  <th>Publish &amp; Ask Help</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-incidents-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Publish & Ask Help in Social Media Card -->
+        <div class="card social-hub-card">
+          <div class="card-header">
+            <div>
+              <h3>Publish &amp; Ask Help in Social Media</h3>
+              <a class="social-title-link" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">
+                https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==
+              </a>
+            </div>
+            <button class="btn-ghost btn-sm" type="button" data-goto="social">Open Full Composer →</button>
+          </div>
+          <div class="social-columns-grid">
+            <div class="social-channel-box instagram-box">
+              <div class="social-channel-head">
+                <div>
+                  <span class="social-platform-badge ig">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                  </span>
+                  <h4>@disaster_help</h4>
+                </div>
+                <a class="btn-secondary btn-sm" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">Open</a>
+              </div>
+              <div class="qr-frame" id="dash-ig-qr-container">
+                <img src="assets/instagram-qr.jpg" alt="Instagram QR code for @disaster_help" width="598" height="595" loading="eager" decoding="async" data-ig-qr="true" />
+              </div>
+              <div class="social-actions-row">
+                <button class="btn-secondary btn-sm" type="button" id="dash-copy-ig-btn">Copy Link</button>
+                <button class="btn-primary btn-sm" type="button" onclick="openSocialModal()">Post Help Alert</button>
+              </div>
+            </div>
+
+            <div class="social-channel-box whatsapp-box">
+              <div class="social-channel-head">
+                <div>
+                  <span class="social-platform-badge wa">WhatsApp Channel</span>
+                  <h4>Rescue Net</h4>
+                </div>
+                <a class="btn-secondary btn-sm" id="dash-wa-channel-link" href="https://wa.me/?text=Emergency%20help%20needed.%20Follow%20Rescue%20Net%20updates." target="_blank" rel="noopener noreferrer">Share</a>
+              </div>
+              <div class="qr-frame qr-wa-slot" id="dash-wa-qr-container"></div>
+              <div class="social-actions-row">
+                <button class="btn-secondary btn-sm" type="button" id="dash-upload-wa-qr-btn">Upload WA QR</button>
+                <button class="btn-primary btn-sm" type="button" onclick="openSocialModal()">Ask on WhatsApp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INCIDENTS VIEW -->
+      <section class="view" id="view-incidents">
+        <div class="card filter-card">
+          <div class="filters-row">
+            <input type="text" id="filter-search" class="input" placeholder="Search title, zone, or description..." aria-label="Search incidents" />
+            <select id="filter-type" class="select" aria-label="Filter by disaster type">
+              <option value="All">All Types</option>
+              <option value="Flood">Flood</option>
+              <option value="Earthquake">Earthquake</option>
+              <option value="Wildfire">Wildfire</option>
+              <option value="Cyclone">Cyclone</option>
+              <option value="Landslide">Landslide</option>
+              <option value="Medical">Medical</option>
+            </select>
+            <select id="filter-severity" class="select" aria-label="Filter by severity">
+              <option value="All">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="filter-status" class="select" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <button class="btn-secondary btn-sm" id="clear-filters-btn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="incident-cards-grid" id="incidents-list"></div>
+      </section>
+
+      <!-- 6. SHELTERS VIEW -->
+      <section class="view" id="view-shelters">
+        <div class="shelters-grid" id="shelters-grid"></div>
+      </section>
+
+      <!-- 7. AI ASSISTANT VIEW -->
+      <section class="view" id="view-assistant">
+        <div class="assistant-layout">
+          <div class="card chat-card">
+            <div class="card-header">
+              <div>
+                <h3>Raksha Setu Assistant</h3>
+                <p class="card-sub">Local rule-based triage assistant connected to live portal state</p>
+              </div>
+              <span class="badge badge-low">Offline Ready</span>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="quick-prompts" id="quick-prompts">
+              <button class="chip" type="button" data-prompt="Which incident is highest priority right now?">Highest priority?</button>
+              <button class="chip" type="button" data-prompt="Auto-dispatch best team to top pending incident">Auto-dispatch top alert</button>
+              <button class="chip" type="button" data-prompt="Summarize shelter capacity">Shelter status</button>
+              <button class="chip" type="button" data-prompt="Which rescue teams are available?">Available teams</button>
+              <button class="chip" type="button" data-prompt="Emergency action plan for Flood">Flood playbook</button>
+            </div>
+            <form class="chat-input-row" id="chat-form">
+              <input type="text" id="chat-input" class="input" placeholder="Ask about incidents, dispatch, shelters, or safety protocols..." autocomplete="off" />
+              <button type="submit" class="btn-primary">Send</button>
+            </form>
+          </div>
+
+          <div class="card ai-stats-card">
+            <h3>AI Triage Methodology</h3>
+            <p class="card-sub">Each reported incident receives a live priority score out of 100:</p>
+            <ul class="formula-list">
+              <li><strong>Severity Base</strong><span>Critical +45 &bull; High +32 &bull; Med +20 &bull; Low +10</span></li>
+              <li><strong>Affected People</strong><span>Up to +25 based on headcount</span></li>
+              <li><strong>Hazard Urgency</strong><span>Flood / Wildfire / Quake weighted higher</span></li>
+              <li><strong>Risk Keywords</strong><span>"trapped", "gas leak", "rooftop", "fire", "injured"</span></li>
+            </ul>
+            <div class="divider"></div>
+            <h4>Live Situation Brief</h4>
+            <div id="ai-sitrep" class="sitrep-box"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Portal Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-info">
+          <strong>Raksha Setu</strong> — Disaster Management &amp; Citizen Relief Portal
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Triage Engine Online</span>
+        </div>
+        <button class="btn-ghost btn-sm" id="reset-data-btn" type="button" title="Restore initial demo dataset">
+          Reset Demo Data
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Report Incident Modal -->
+  <div class="modal-backdrop" id="report-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="report-modal-title">Report New Incident</h3>
+          <p class="card-sub">AI Triage calculates priority &amp; recommended team live</p>
+        </div>
+        <button class="icon-btn" id="close-report-modal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="report-form" class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="inc-title">Incident Title *</label>
+            <input type="text" id="inc-title" class="input" required placeholder="e.g., Bridge flooding near North Harbor" />
+          </div>
+          <div class="form-group">
+            <label for="inc-type">Disaster Type *</label>
+            <select id="inc-type" class="select">
+              <option value="Flood">Flood</option>
+              <option value="Earthquake">Earthquake</option>
+              <option value="Wildfire">Wildfire</option>
+              <option value="Cyclone">Cyclone</option>
+              <option value="Landslide">Landslide</option>
+              <option value="Medical">Medical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inc-severity">Severity Level *</label>
+            <select id="inc-severity" class="select">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inc-zone">Zone *</label>
+            <select id="inc-zone" class="select"></select>
+          </div>
+          <div class="form-group">
+            <label for="inc-affected">People Affected *</label>
+            <input type="number" id="inc-affected" class="input" min="1" max="50000" value="25" required />
+          </div>
+          <div class="form-group full">
+            <label for="inc-desc">Description &amp; Field Notes *</label>
+            <textarea id="inc-desc" class="textarea" rows="3" required placeholder="Mention trapped persons, road blocks, gas leaks, injuries..."></textarea>
+          </div>
+        </div>
+
+        <div class="ai-preview" id="ai-preview">
+          <div>
+            <span class="ai-preview-label">LIVE AI TRIAGE ESTIMATE</span>
+            <p id="ai-preview-rec">Recommended Team: —</p>
+          </div>
+          <div class="score-pill" id="ai-preview-score">0</div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-report-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Submit &amp; Log Incident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Social Media Share Modal -->
+  <div class="modal-backdrop" id="social-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="social-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="social-modal-title">Publish &amp; Ask Help in Social Media</h3>
+          <a class="social-title-link" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">
+            https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==
+          </a>
+        </div>
+        <button class="icon-btn" id="close-social-modal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="modal-social-text">Ready-to-Share Help Message</label>
+          <textarea id="modal-social-text" class="textarea" rows="6"></textarea>
+        </div>
+        <div class="social-modal-qrs">
+          <div class="mini-qr-card">
+            <img src="assets/instagram-qr.jpg" alt="Instagram @disaster_help QR" width="598" height="595" decoding="async" data-ig-qr="true" />
+            <span>Instagram: @disaster_help</span>
+          </div>
+          <div class="mini-qr-card" id="modal-wa-qr-box"></div>
+        </div>
+        <div class="modal-footer" style="flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="modal-copy-social-btn">Copy Post</button>
+          <a class="btn-ig" href="https://www.instagram.com/disaster_help?evlk=MWZxczlua2c4NjB4dw==" target="_blank" rel="noopener noreferrer">Open Instagram</a>
+          <button type="button" class="btn-wa" id="modal-share-wa-btn">Share on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
